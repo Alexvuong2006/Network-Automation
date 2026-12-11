@@ -1,5 +1,7 @@
 # PHÂN CÔNG CÔNG VIỆC — ĐỒ ÁN 3: TỰ ĐỘNG HÓA MẠNG TRÊN NỀN CONTAINER (CSC11004)
 
+> 📅 **Thời gian thực hiện:** 11/12/2026 → **Deadline nộp bài: 25/12/2026** (chi tiết mốc ở [mục 5](#5-tiến-độ--deadline-nộp-bài-thứ-sáu-25122026))
+
 ## 1. Thông tin nhóm
 
 | STT | MSSV | Họ và tên | Vai trò chính |
@@ -94,14 +96,14 @@ Network-Automation/
 | A9 | Thu bằng chứng Phần A: `docker compose ps`, `docker network ls`, `docker compose exec h1 ip route`, `docker compose exec r1 ip route` → lưu vào `evidence/A/` | Output đều thấy `da3-0255` / `R*-0255` |
 | D1 | **Thử nghiệm D1 – đứt link L13**: ping liên tục h1→srv3, ghi `date +%T`, chạy `docker network disconnect da3-0255_l13 da3-0255-r1-1`; theo dõi `show ip ospf neighbor` trên R1; traceroute h1→srv3 trước/sau; chạy `verify.py` (của Thường) | Đo được: thời gian phát hiện trên R1, số gói ping mất (từ `icmp_seq` thiếu), mục nào FAIL & vì sao dịch vụ vẫn chạy qua R2 |
 | R1 | Viết `README.md`: các lệnh dựng mô hình → deploy → verify → kiểm tra đầu–cuối theo đúng thứ tự (Khang, Thường bổ sung phần script) | Người khác clone repo mới, làm theo README chạy được từ đầu |
-| R2 | Viết phần báo cáo: Phần A + D1 | Gửi Khang đúng hạn |
+| R2 | Viết phần báo cáo: Phần A + D1 | Gửi Khang trước **22/12** |
 
 ### 4.2. Vương Hữu Khang (24120070) — Nhóm trưởng, Cấu hình tự động (Phần B, 2.5đ) + backup + D2 + báo cáo
 
 | # | Công việc | Tiêu chí hoàn thành |
 |---|---|---|
 | G0 | Quản lý repo GitHub: tạo cấu trúc thư mục, branch protection cho `main`, review & merge Pull Request, theo dõi tiến độ | Mọi thành viên đều có commit mang tên mình |
-| B1 | Viết `scripts/inventory.yaml` chứa **toàn bộ** dữ liệu riêng mỗi router: IP mgmt, hostname, loopback, LAN (interface + prefix), các link (interface, IP, peer). **Chốt schema với Thường trong tuần 1** vì `verify.py` đọc chung file này | Script không ghi cứng địa chỉ nào |
+| B1 | Viết `scripts/inventory.yaml` chứa **toàn bộ** dữ liệu riêng mỗi router: IP mgmt, hostname, loopback, LAN (interface + prefix), các link (interface, IP, peer). **Chốt schema với Thường trước 13/12** vì `verify.py` đọc chung file này | Script không ghi cứng địa chỉ nào |
 | B2 | Sửa `scripts/devices.py` (từ lab) để sinh danh sách thiết bị từ inventory, đọc mật khẩu từ `NET_PASS` | Kết nối Netmiko được cả 3 router từ container netauto |
 | B3 | Viết template Jinja2 `scripts/templates/frr.j2`: `interface lo` với IP loopback /32; `router ospf` area 0, `ospf router-id` = loopback; OSPF chạy trên link, LAN, loopback; **không** chạy trên mgmt | `--dry-run` in cấu hình đúng cho 3 router |
 | B4 | Viết `scripts/deploy.py`: `--dry-run` chỉ in cấu hình; chạy thật thì đẩy xuống 3 router qua Netmiko **nhưng không lưu** (không `write memory`) | `show running-config` có cấu hình mới; khởi động lại router thì mất |
@@ -127,7 +129,7 @@ Network-Automation/
 | C5 | Thu bằng chứng Phần C: `verify.py --save` (RESULT: PASS), ca cố ý sai, `ls scripts/backups/`, output 3 lệnh đầu–cuối → `evidence/C/` | Đủ 4 nhóm bằng chứng |
 | D3 | **Thử nghiệm D3 – control plane R2 treo**: ping liên tục h1→h2, ghi `date +%T`, `docker pause da3-0255-r2-1`, theo dõi `show ip ospf neighbor` trên R1 (dead interval 40s), rồi `docker unpause da3-0255-r2-1` | Đo được: thời gian phát hiện trên R1; ping còn thông bao lâu sau pause, mất bao lâu, thông lại bao lâu sau unpause; giải thích vì sao R2 vẫn chuyển tiếp (forwarding nằm ở kernel, chỉ FRR/control plane bị dừng) |
 | D4 | **So sánh D1 và D3**: cơ chế phát hiện (D1: interface down → phát hiện gần như tức thì; D3: chờ hết dead interval do mất Hello) và số liệu đo được, giải thích nguyên nhân | Có bảng so sánh trong báo cáo |
-| R5 | Viết phần báo cáo: Phần C + D3 + so sánh D1/D3; bổ sung phần verify vào README | Gửi Khang đúng hạn |
+| R5 | Viết phần báo cáo: Phần C + D3 + so sánh D1/D3; bổ sung phần verify vào README | Gửi Khang trước **22/12** |
 
 ### 4.4. Việc chung của cả nhóm
 
@@ -139,17 +141,24 @@ Network-Automation/
 | Kiểm tra lần cuối: không file nào chứa mật khẩu, mọi output thấy mã 0255, output báo cáo khớp file nộp | Cả nhóm |
 | Diễn tập vấn đáp (mục 7) | Cả nhóm |
 
-## 5. Tiến độ (mốc theo tuần, tính từ ngày bắt đầu)
+## 5. Tiến độ — Deadline nộp bài: **Thứ Sáu, 25/12/2026**
 
-| Mốc | Nội dung | Người chịu trách nhiệm | Phụ thuộc |
+> Tổng thời gian 2 tuần (11/12 → 25/12). Mỗi mốc là **hạn chót merge vào `main`**; ai trễ phải báo nhóm ngay để cả nhóm hỗ trợ. Chừa 1 ngày dự phòng (24/12).
+
+| Thời gian | Nội dung | Người chịu trách nhiệm | Phụ thuộc |
 |---|---|---|---|
-| **Tuần 1** | Cài môi trường, chép code lab, chốt schema inventory; `compose.yaml` chạy đủ 7 container (A1–A8) | Đạt (chính), Khang, Thường | — |
-| **Tuần 1–2** | `inventory.yaml`, `devices.py`, template, `deploy.py`, `backup.py` (B1–B6, C2) | Khang | Mô hình Phần A chạy được |
-| **Tuần 2** | `verify.py` đầy đủ (C1a–C1e) — có thể viết song song, test khi deploy xong | Thường | Schema inventory |
-| **Tuần 3** | Tích hợp, ca cố ý sai, 3 lệnh đầu–cuối, thu bằng chứng A–C | Cả nhóm | A, B, C hoàn thành |
-| **Tuần 3** | Thử nghiệm D1 (Đạt), D2 (Khang), D3 (Thường) — làm **lần lượt** trên cùng một máy để số liệu nhất quán | Theo thử nghiệm | `verify.py` chạy PASS |
-| **Tuần 4** | README, báo cáo PDF, bảng phân công & đóng góp, đóng gói zip | Đạt (README), Khang (báo cáo, zip) | Đủ bằng chứng |
-| **Tuần 4** | Diễn tập vấn đáp từ trạng thái `docker compose down` | Cả nhóm | Bài hoàn chỉnh |
+| **11/12 (T6) – 12/12 (T7)** | Cài Docker ≥ 28 trên cả 3 máy, chép `router/`, `netauto/` từ lab, tạo `.gitignore`, tạo issue trên GitHub | Cả nhóm (Khang điều phối) | — |
+| **13/12 (CN)** | **Họp chốt schema `inventory.yaml`** + định dạng output `[PASS]/[FAIL]` | Khang (chủ trì), Thường, Đạt | — |
+| **11/12 – 14/12 (T2)** | **Phần A hoàn thành**: `compose.yaml` chạy đủ 7 container, đúng địa chỉ, default route đúng, `web/index.html` (A1–A8) | Đạt | — |
+| **14/12 – 17/12 (T5)** | **Phần B hoàn thành**: `inventory.yaml`, `devices.py`, template, `deploy.py` (dry-run, phát hiện `%`, chạy lại không lỗi), `backup.py` (B1–B6, C2) | Khang | Phần A chạy được |
+| **13/12 – 18/12 (T6)** | **`verify.py` hoàn thành** (C1a–C1e) — viết song song theo schema, test thật khi deploy xong | Thường | Schema inventory, `deploy.py` |
+| **14/12 – 18/12** | Đạt thu bằng chứng A, bắt đầu viết README; review `verify.py` | Đạt | Phần A |
+| **19/12 (T7)** | **Tích hợp**: `down` → `up` → `backup` → `deploy` → `verify --save` → 3 lệnh đầu–cuối trên **máy cả 3 người**; ca cố ý sai; thu bằng chứng B, C | Cả nhóm | A, B, C xong |
+| **20/12 (CN)** | **Phần D**: D1 (Đạt) → D2 (Khang) → D3 (Thường), làm **lần lượt trên cùng một máy** để số liệu nhất quán; lưu toàn bộ output vào `evidence/D/` | Theo thử nghiệm | `verify.py` PASS |
+| **21/12 (T2) – 22/12 (T3)** | Mỗi người viết phần báo cáo của mình (Đạt: A + D1; Khang: B + D2; Thường: C + D3 + so sánh D1/D3) và gửi Khang; Đạt hoàn thiện README | Cả nhóm | Đủ bằng chứng |
+| **23/12 (T4)** | Khang ghép báo cáo PDF (bìa, bảng địa chỉ, A–D, bảng kết quả D, bảng đóng góp); **diễn tập vấn đáp lần 1** từ trạng thái `docker compose down` | Khang; cả nhóm diễn tập | Các phần báo cáo |
+| **24/12 (T5)** | **Ngày dự phòng**: sửa lỗi, kiểm tra cuối (không mật khẩu, output khớp file nộp, mọi output thấy 0255), cả nhóm xác nhận tỷ lệ đóng góp, **diễn tập vấn đáp lần 2**, Khang đóng gói zip | Cả nhóm | Bài hoàn chỉnh |
+| **25/12 (T6)** | **NỘP BÀI** `DA3-0255-24120038-24120070-24120147.zip` | Khang | — |
 
 ## 6. Quy trình làm việc trên GitHub
 
@@ -186,3 +195,4 @@ Câu hỏi ôn tập gợi ý:
 | 24120147 | Văn Duy Thường | Phần C (`verify.py`, đầu–cuối, ca cố ý sai), D3, so sánh D1/D3 | 33.3% | ☐ |
 
 > Cả nhóm thống nhất xác nhận bảng phân công trên. Tỷ lệ cuối cùng được điều chỉnh theo đóng góp thực tế (dựa trên commit, PR và mức độ hoàn thành) trước khi đưa vào báo cáo.
+
